@@ -1,0 +1,36 @@
+# --- Dependencies ---
+node_modules/
+
+# --- Build & Output ---
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+*.tsbuildinfo
+
+# --- Dev / Generated ---
+*.db
+*.db-journal
+.eslintcache
+.drizzle
+
+# --- Vite ---
+vite.config.*.timestamp-*
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+*~
+
+# --- IDE ---
+.idea
+*.swp
+*.swo
+
+# --- Env ---
+.env
+.env.*
+!.env.example
+!.env.test
