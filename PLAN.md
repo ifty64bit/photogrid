@@ -23,26 +23,28 @@ Personal modern photography portfolio. GSAP animations, Tailwind v4 theme tokens
 ## 2. Database Schema (Turso via Drizzle)
 
 ```
-photos
-─────────────────────────────────
-id              text   PK
-title           text
-description     text
-cloudinary_id   text   UNIQUE
-cloudinary_url  text
-secure_url      text
-width           integer
-height          integer
-format          text
-alt_text        text
-category        text
-tags            text   (JSON)
-featured        integer (0/1)
-sort_order      integer
-taken_at        text
-created_at      text
-updated_at      text
-─────────────────────────────────
+categories                      photos
+──────────────────────          ─────────────────────────────────
+id          text   PK ────┐    id              text   PK
+name        text   UNIQUE │    title           text
+slug        text   UNIQUE │    description     text
+                          │    cloudinary_id   text   UNIQUE
+                          │    cloudinary_url  text
+                          │    secure_url      text
+                          │    width           integer
+                          │    height          integer
+                          │    format          text
+                          │    alt_text        text
+                          └─── category_id     text   FK
+                               tags            text   (JSON)
+                               featured        integer (0/1)
+                               sort_order      integer
+                               taken_at        text
+                               created_at      text
+                               updated_at      text
+                          ─────────────────────────────────
+
+One-to-many: a category has many photos (photos.category_id → categories.id)
 ```
 
 ---
