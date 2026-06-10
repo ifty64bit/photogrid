@@ -1,1 +1,80 @@
 @import 'tailwindcss';
+
+@theme {
+	/*
+    | Canvas — darkroom-inspired backgrounds
+    */
+	--color-canvas: #0a0a0b;
+	--color-surface: #141416;
+
+	/*
+    | Ink — warm off-white text hierarchy
+    */
+	--color-ink: #eeede8;
+	--color-ink-muted: #8a8982;
+
+	/*
+    | Accent — muted gold, warm but understated
+    */
+	--color-accent: #c8a45c;
+
+	/*
+    | Border — barely visible dividers
+    */
+	--color-border: #232326;
+
+	/*
+    | Typography
+    */
+	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	--font-serif: 'Playfair Display', 'Georgia', serif;
+	--font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+	/*
+    | Spacing — fluid, generous
+    */
+	--spacing-section: clamp(5rem, 12vw, 10rem);
+	--spacing-gutter: clamp(1rem, 3vw, 2rem);
+
+	/*
+    | Misc
+    */
+	--radius-card: 0.5rem;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	body {
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+	}
+
+	::selection {
+		background-color: var(--color-accent);
+		color: var(--color-canvas);
+	}
+
+	/* Subtle dark scrollbar */
+	::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--color-border);
+		border-radius: 3px;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--color-ink-muted);
+	}
+}
