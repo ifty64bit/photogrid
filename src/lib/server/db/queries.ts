@@ -68,6 +68,10 @@ export async function deletePhoto(id: string) {
 	return db.delete(photos).where(eq(photos.id, id)).returning().get();
 }
 
+export async function updateCategory(id: string, data: Partial<typeof categories.$inferInsert>) {
+	return db.update(categories).set(data).where(eq(categories.id, id)).returning().get();
+}
+
 export async function deleteCategory(id: string) {
 	return db.delete(categories).where(eq(categories.id, id)).returning().get();
 }
